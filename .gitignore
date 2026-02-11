@@ -1,0 +1,19 @@
+# General
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment variables
+.env
+.venv
+venv/
+ENV/
+
+# Streamlit
+.streamlit/
+secrets.toml
+
+# IDE settings
+.idea/
+.vscode/
+*.swp

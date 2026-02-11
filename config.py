@@ -1,12 +1,19 @@
+import os
+try:
+    from dotenv import load_dotenv
+    load_dotenv()
+except ImportError:
+    pass
+
 # Database Config
 DB_CONFIG = {
-    'user': 'shaheer_admin',
-    'pass': 'finqy1234',
-    'host': '72.61.242.112',
-    'port': '5432',
-    'name': 'credit_bureau_db'
+    'user': os.getenv('DB_USER'),
+    'pass': os.getenv('DB_PW'),
+    'host': os.getenv('DB_HOST'),
+    'port': os.getenv('PORT', '5432'),
+    'name': os.getenv('DB_NAME')
 }
 
 # Admin Credentials
-ADMIN_USER = "admin"
-ADMIN_PASS = "finqy2025"
+ADMIN_USER = os.getenv('ADMIN_USER', 'admin')
+ADMIN_PASS = os.getenv('ADMIN_PASS', 'finqy2025')
