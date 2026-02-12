@@ -1,67 +1,153 @@
+/* --- GOOGLE FONT INTEGRATION --- */
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
-html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
-.block-container { padding-top: 1rem; padding-bottom: 3rem; max_width: 96% !important; }
+/* --- CORE RESET & TYPOGRAPHY --- */
+html, body, [class*="css"] { 
+    font-family: 'Inter', sans-serif; 
+    color: #1e293b;
+}
+
+.block-container { 
+    padding-top: 1.5rem; 
+    padding-bottom: 3rem; 
+    max-width: 96% !important; 
+}
+
+/* --- HIDE STREAMLIT BRANDING --- */
 #MainMenu, footer, header { visibility: hidden; }
 
-/* --- UNIFIED CARD --- */
-.unified-card {
-    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.05); margin-bottom: 12px; padding: 14px;
-}
-.filter-header {
-    font-size: 13px; font-weight: 700; color: #1e293b; 
-    border-bottom: 1px solid #f1f5f9; padding-bottom: 8px; margin-bottom: 10px;
-    display: flex; justify-content: space-between; align-items: center;
+/* --- UNIFIED SAAS CARD --- */
+.modern-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    padding: 16px;
+    margin-bottom: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* --- KPI ROW --- */
+.modern-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transform: translateY(-2px);
+}
+
+/* --- HEADER STYLES --- */
+.card-header {
+    font-size: 14px;
+    font-weight: 700;
+    color: #0f172a;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* --- KPI GRID SYSTEM --- */
 .kpi-row { 
-    display: flex; justify-content: space-between; margin-bottom: 10px; 
-    background: #f8fafc; padding: 8px; border-radius: 8px; border: 1px solid #f1f5f9;
+    display: flex; 
+    justify-content: space-between; 
+    background: #f8fafc; 
+    padding: 12px; 
+    border-radius: 10px; 
+    border: 1px solid #f1f5f9;
+    margin-bottom: 12px;
 }
+
 .kpi-item { text-align: center; width: 33%; }
-.kpi-val { font-weight: 800; font-size: 14px; display: block; line-height: 1.2; color: #0f172a; }
-.kpi-lbl { font-size: 9px; color: #64748b; text-transform: uppercase; font-weight: 600; margin-top: 2px; }
-.clr-act { color: #059669; } .clr-cls { color: #d97706; } .clr-na { color: #94a3b8; }
 
-/* --- AUDIENCE BOX --- */
-.audience-box-compact {
-    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); 
-    color: white; padding: 10px 20px; border-radius: 10px; text-align: right; 
-    border: 1px solid #334155; display: flex; flex-direction: column; 
-    align-items: flex-end; justify-content: center; height: 100%;
+.kpi-val { 
+    font-weight: 800; 
+    font-size: 16px; 
+    display: block; 
+    line-height: 1.2; 
 }
-.audience-num-compact { font-size: 26px; font-weight: 800; color: #38bdf8; line-height: 1; }
-.audience-lbl-compact { font-size: 10px; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.5px; }
 
-/* --- CUSTOMER 360 HEADER --- */
-.c360-header {
-    background: #1e293b; border-radius: 10px; padding: 16px; 
-    color: #f8fafc; margin-bottom: 16px; border: 1px solid #334155;
+.kpi-lbl { 
+    font-size: 10px; 
+    color: #64748b; 
+    text-transform: uppercase; 
+    font-weight: 600; 
+    margin-top: 4px; 
+}
+
+/* --- STATUS COLORS --- */
+.clr-act { color: #10b981; } /* Active - Green */
+.clr-cls { color: #f59e0b; } /* Closed - Amber */
+.clr-err { color: #ef4444; } /* Error/Delinquent - Red */
+.clr-na  { color: #94a3b8; } /* Neutral - Slate */
+
+/* --- AUDIENCE/METRIC BOX --- */
+.metric-container {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); 
+    color: white; 
+    padding: 15px 25px; 
+    border-radius: 12px; 
+    border: 1px solid #334155;
     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
-.c360-stat-box {
-    text-align: center; border-right: 1px solid #334155; padding: 0 20px;
-}
-.c360-stat-box:last-child { border-right: none; }
 
-/* --- MATRIX PILLS --- */
+.metric-num { 
+    font-size: 32px; 
+    font-weight: 800; 
+    color: #38bdf8; 
+    line-height: 1; 
+}
+
+.metric-lbl { 
+    font-size: 11px; 
+    color: #cbd5e1; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    font-weight: 600;
+}
+
+/* --- DATA TABLE OVERRIDES --- */
+thead tr th { 
+    background-color: #f8fafc !important; 
+    color: #475569 !important; 
+    font-size: 12px !important; 
+    text-transform: uppercase; 
+    font-weight: 700 !important;
+}
+
+tbody tr td { font-size: 13px !important; }
+
+/* --- PAYMENT MATRIX TABLE --- */
+.payment-matrix {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10px;
+    margin-top: 10px;
+}
+
+.payment-matrix td {
+    border: 1px solid #e2e8f0;
+    padding: 6px;
+    text-align: center;
+}
+
 .dpd-pill {
-    display: inline-block; padding: 2px 6px; border-radius: 4px; 
-    font-size: 10px; font-weight: 700; min-width: 28px; text-align: center;
-    color: white; box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    display: inline-block;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: 700;
+    color: white;
+    min-width: 30px;
 }
 
-/* --- PRODUCT MINI CARD --- */
-.prod-card-mini {
-    background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; 
-    padding: 8px; text-align: center; height: 100%; transition: all 0.2s;
+/* --- BUTTON CUSTOMIZATION --- */
+.stButton > button {
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all 0.2s;
 }
-.prod-card-mini:hover { transform: translateY(-2px); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
 
-/* --- GLOBAL OVERRIDES --- */
-div[data-testid="stVerticalBlock"] > div { margin-bottom: -10px; }
-.stButton > button { padding-top: 0.3rem; padding-bottom: 0.3rem; border-radius: 6px; }
-thead tr th { background-color: #f8fafc !important; color: #475569 !important; font-size: 11px !important; text-transform: uppercase; }
-tbody tr td { font-size: 12px !important; }
+.stButton > button:hover {
+    border-color: #38bdf8;
+    color: #38bdf8;
+}

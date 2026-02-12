@@ -2,46 +2,52 @@ import streamlit as st
 import pandas as pd
 
 def render_audience_card(count, label):
+    """Renders the primary audience metric using the deep-gradient SaaS style."""
     st.markdown(f"""
-    <div class="audience-box-compact">
-        <div class="audience-num-compact">{count:,}</div>
-        <div class="audience-lbl-compact">{label}</div>
+    <div class="metric-container">
+        <div class="metric-num">{count:,}</div>
+        <div class="metric-lbl">{label}</div>
     </div>
     """, unsafe_allow_html=True)
 
 def render_customer_header(c):
+    """Renders the modernized Customer 360 header with consistent SaaS typography."""
+    cibil_color = "#10b981" if c.get('cibil_score', 0) > 750 else "#f59e0b"
+    
     st.markdown(f"""
-    <div class="c360-header">
+    <div class="modern-card" style="background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); border:1px solid #334155;">
         <div style="display:flex; justify-content:space-between; align-items:center;">
             <div>
-                <div style="font-size:22px; font-weight:800; color:#fff;">{c.get('customer_name', 'Unknown')}</div>
-                <div style="font-size:11px; color:#cbd5e1; margin-top:2px; font-family:monospace;">
-                    {c['pan']} | 📱 {c.get('mobile', 'N/A')} | 📍 {c.get('city', 'N/A')}
+                <div style="font-size:24px; font-weight:800; color:#f8fafc;">{c.get('customer_name', 'Unknown')}</div>
+                <div style="font-size:12px; color:#94a3b8; margin-top:5px; font-family:monospace;">
+                    <span style="background:#334155; padding:2px 8px; border-radius:4px; color:#e2e8f0;">PAN: {c['pan']}</span> &nbsp;
+                    <span style="background:#334155; padding:2px 8px; border-radius:4px; color:#e2e8f0;">📱 {c.get('mobile', 'N/A')}</span> &nbsp;
+                    <span style="background:#334155; padding:2px 8px; border-radius:4px; color:#e2e8f0;">📍 {c.get('city', 'N/A')}</span>
                 </div>
             </div>
-            <div style="text-align:right; border:1px solid #334155; padding:4px 10px; border-radius:6px; background:#0f172a;">
-                <div style="font-size:9px; color:#94a3b8; text-transform:uppercase;">Credit Score</div>
-                <div style="font-size:24px; font-weight:800; color:{'#34d399' if c.get('cibil_score',0) > 750 else '#facc15'}; line-height:1;">
+            <div style="text-align:right;">
+                <div style="font-size:10px; color:#94a3b8; text-transform:uppercase; letter-spacing:1px;">Credit Score</div>
+                <div style="font-size:32px; font-weight:800; color:{cibil_color}; line-height:1;">
                     {c.get('cibil_score', 'N/A')}
                 </div>
             </div>
         </div>
-        <div style="display:flex; margin-top:15px; border-top:1px solid #334155; padding-top:12px; justify-content: space-around;">
-            <div class="c360-stat-box">
-                <div style="font-size:9px; color:#94a3b8;">SANCTIONED</div>
-                <div style="font-size:14px; font-weight:600; color:#38bdf8;">₹{c.get('total_sanctioned', 0):,.0f}</div>
+        <div style="display:flex; gap:30px; margin-top:20px; border-top:1px solid #334155; padding-top:15px;">
+            <div class="kpi-item" style="text-align:left;">
+                <div class="kpi-lbl">Sanctioned</div>
+                <div class="kpi-val" style="color:#38bdf8;">₹{c.get('total_sanctioned', 0):,.0f}</div>
             </div>
-            <div class="c360-stat-box">
-                <div style="font-size:9px; color:#94a3b8;">OUTSTANDING</div>
-                <div style="font-size:14px; font-weight:600; color:#f87171;">₹{c.get('total_outstanding', 0):,.0f}</div>
+            <div class="kpi-item" style="text-align:left;">
+                <div class="kpi-lbl">Outstanding</div>
+                <div class="kpi-val" style="color:#ef4444;">₹{c.get('total_outstanding', 0):,.0f}</div>
             </div>
-            <div class="c360-stat-box">
-                <div style="font-size:9px; color:#94a3b8;">EMI</div>
-                <div style="font-size:14px; font-weight:600; color:#fbbf24;">₹{c.get('total_emi', 0):,.0f}</div>
+            <div class="kpi-item" style="text-align:left;">
+                <div class="kpi-lbl">Estimated EMI</div>
+                <div class="kpi-val" style="color:#f59e0b;">₹{c.get('total_emi', 0):,.0f}</div>
             </div>
-            <div class="c360-stat-box">
-                <div style="font-size:9px; color:#94a3b8;">UPDATED</div>
-                <div style="font-size:14px; font-weight:600; color:#a855f7;">
+            <div class="kpi-item" style="text-align:left;">
+                <div class="kpi-lbl">Updated</div>
+                <div class="kpi-val" style="color:#a855f7;">
                     {pd.to_datetime(c.get('record_date')).strftime('%d %b %Y') if c.get('record_date') else 'N/A'}
                 </div>
             </div>
@@ -49,16 +55,33 @@ def render_customer_header(c):
     </div>
     """, unsafe_allow_html=True)
 
-def render_unified_filter_card(label, s_data, code):
+def render_unified_filter_card(label, stats, code):
+    """Renders a product filter card using the modern-card and kpi-row classes."""
     st.markdown(f"""
-        <div class="unified-card">
-            <div class="filter-header">
+        <div class="modern-card">
+            <div class="card-header">
                 <span>{label}</span>
             </div>
             <div class="kpi-row">
-                <div class="kpi-item"><span class="kpi-val clr-act">{s_data.get(f'{code}_act',0):,}</span><span class="kpi-lbl">Act</span></div>
-                <div class="kpi-item"><span class="kpi-val clr-cls">{s_data.get(f'{code}_cls',0):,}</span><span class="kpi-lbl">Cls</span></div>
-                <div class="kpi-item"><span class="kpi-val clr-na">{s_data.get(f'{code}_na',0):,}</span><span class="kpi-lbl">NA</span></div>
+                <div class="kpi-item">
+                    <span class="kpi-val clr-act">{stats.get(f'{code}_act', 0):,}</span>
+                    <span class="kpi-lbl">Active</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="kpi-val clr-cls">{stats.get(f'{code}_cls', 0):,}</span>
+                    <span class="kpi-lbl">Closed</span>
+                </div>
+                <div class="kpi-item">
+                    <span class="kpi-val clr-na">{stats.get(f'{code}_na', 0):,}</span>
+                    <span class="kpi-lbl">NA</span>
+                </div>
             </div>
     """, unsafe_allow_html=True)
-    # Note: Closing div </div> must be rendered after Streamlit widgets
+    # Note: The closing </div> for .modern-card must be handled in the parent 
+    # logic after rendering specific Streamlit widgets (checkboxes/selects).
+
+def render_status_pill(value, color_class="clr-na"):
+    """Renders a small status pill for tables or lists."""
+    st.markdown(f"""
+        <span class="dpd-pill {color_class}">{value}</span>
+    """, unsafe_allow_html=True)
